@@ -1,0 +1,7 @@
+cohort,k,n_ecg,effect_top,effect_random,effect_bottom,top_minus_random,top_minus_random_ci,share_top_gt_random
+Chapman-Shaoxing (China),1,1000,0.442,0.107,0.001,0.335,"(0.274, 0.395)",0.61
+Chapman-Shaoxing (China),3,1000,0.914,0.355,0.055,0.56,"(0.473, 0.642)",0.645
+Chapman-Shaoxing (China),6,1000,1.556,0.826,0.33,0.73,"(0.636, 0.839)",0.664
+Georgia (USA),1,1000,0.465,0.062,-0.0,0.403,"(0.342, 0.462)",0.677
+Georgia (USA),3,1000,0.7,0.229,0.034,0.471,"(0.374, 0.564)",0.605
+Georgia (USA),6,1000,1.115,0.525,0.243,0.591,"(0.487, 0.691)",0.63

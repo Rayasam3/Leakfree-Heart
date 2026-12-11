@@ -92,3 +92,11 @@ ecg:
     random_draws: 10
     ks: [1, 3, 6]
     n: 0                          # 0 = every test ECG
+  external:                       # external validation, no retraining (stage: external)
+    root: data/raw/challenge2021  # python -m leakfree_heart download-external
+    subsets: [chapman_shaoxing, georgia]   # only the subsets that are downloaded are used
+    min_seconds: 10               # shorter records are excluded (the models read 10 s)
+    local_recal_fraction: 0.5     # secondary analysis: temperature + conformal refitted on half of each cohort,
+    local_recal_repeats: 200      #   evaluated on the other half, over 200 random splits
+    explain_n: 1000               # ECGs per cohort for the lead-deletion test (0 = all, -1 = skip)
+    n_boot: 1000

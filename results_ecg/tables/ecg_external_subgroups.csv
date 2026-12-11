@@ -1,0 +1,11 @@
+cohort,attribute,group,n,prevalence,auc,sensitivity,specificity
+Chapman-Shaoxing (China),sex,male,2718,0.79,0.9528,0.8779,0.8951
+Chapman-Shaoxing (China),sex,female,2434,0.675,0.9685,0.9106,0.9114
+Chapman-Shaoxing (China),age,<50,1049,0.464,0.9188,0.7269,0.9324
+Chapman-Shaoxing (China),age,50-69,2069,0.701,0.9435,0.8559,0.8918
+Chapman-Shaoxing (China),age,>=70,2034,0.911,0.9821,0.9638,0.8619
+Georgia (USA),sex,male,4617,0.829,0.8965,0.8434,0.7585
+Georgia (USA),sex,female,4027,0.766,0.8918,0.8347,0.8004
+Georgia (USA),age,<50,1946,0.688,0.8674,0.728,0.8421
+Georgia (USA),age,50-69,4046,0.797,0.8947,0.8466,0.7744
+Georgia (USA),age,>=70,2652,0.885,0.8931,0.8935,0.6787

@@ -49,3 +49,40 @@ def make_synthetic_ptbxl(root: Path, n_records: int = 400, seed: int = 0) -> Pat
                         "diagnostic_class": ["NORM", "MI", "STTC", "CD", "HYP"]})
     scp.to_csv(root / "scp_statements.csv", index=False)
     return root
+
+
+def make_synthetic_challenge(root: Path, subset: str = "chapman_shaoxing", n_records: int = 160, seed: int = 1,
+                             fs: int = 500) -> Path:
+    """Tiny SYNTHETIC cohort in the PhysioNet Challenge 2021 format (WFDB header + MATLAB v4 'val', 500 Hz,
+    leads in a shuffled order to exercise the reordering). NEVER used for reported results."""
+    from scipy.io import savemat
+
+    rng = np.random.default_rng(seed)
+    codes = {"NORM": "426783006", "MI": "164865005,426783006", "STTC": "164934002,426783006",
+             "CD": "59118001,426783006", "HYP": "164873001,426783006", "AF": "164889003"}
+    names = ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"]
+    out = Path(root) / "training" / subset / "g1"
+    out.mkdir(parents=True, exist_ok=True)
+    t = np.arange(10 * fs) / fs
+    for i in range(n_records):
+        cls = str(rng.choice(list(codes), p=[.4, .12, .12, .12, .12, .12]))
+        hr = rng.uniform(55, 100)
+        sig = np.zeros((len(t), 12))
+        for bt in np.arange(0.3, 10, 60 / hr):
+            for li in range(12):
+                st = 0.25 * (cls in ("MI", "STTC")) * (1 if li in (6, 7, 8) else 0.3)
+                wide = 0.04 if cls == "CD" else 0.02
+                amp = 1.0 + (0.6 if cls == "HYP" else 0) + 0.1 * rng.normal()
+                sig[:, li] += _beat(t, bt, wide, amp) + _beat(t, bt + 0.25, 0.06, 0.2 + st) + _beat(t, bt - 0.15, 0.03, 0.1)
+        sig += 0.03 * rng.normal(size=sig.shape)
+        order = rng.permutation(12)
+        val = np.round(sig[:, order].T * 1000).astype(np.int16)              # 1000 adu per mV
+        rec = f"JS{i + 1:05d}"
+        savemat(str(out / f"{rec}.mat"), {"val": val}, format="4")
+        age = int(rng.integers(20, 95))
+        lines = [f"{rec} 12 {fs} {len(t)}"]
+        lines += [f"{rec}.mat 16+24 1000/mV 16 0 {val[j, 0]} 0 0 {names[order[j]]}" for j in range(12)]
+        lines += [f"#Age: {age}", f"#Sex: {'Female' if rng.random() < 0.45 else 'Male'}", f"#Dx: {codes[cls]}",
+                  "#Rx: Unknown", "#Hx: Unknown", "#Sx: Unknown"]
+        (out / f"{rec}.hea").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return Path(root)

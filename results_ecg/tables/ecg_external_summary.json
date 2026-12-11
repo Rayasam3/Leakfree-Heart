@@ -1,0 +1,15 @@
+{
+  "reproducibility_max_abs_logit_diff": 0.0,
+  "temperatures_ptbxl": {
+    "ecg_cnn": 1.3317283713231507,
+    "fusion_e2e": 1.3078066522867977,
+    "fusion_stack": 0.9683479928342569
+  },
+  "cohorts": [
+    "chapman_shaoxing",
+    "georgia"
+  ],
+  "age_fill": 61.0,
+  "sex_fill": 0.0,
+  "label_rule": "(written to mirror the PTB-XL rule, in which rhythm statements do not change the label):\n  abnormal (1)  : at least one code in ABNORMAL_CODES (each one is mapped to an MI/STTC/CD/HYP superclass)\n  normal   (0)  : every code is a sinus-rhythm statement (SINUS_CODES) and sinus rhythm (426783006) is present\n  excluded      : anything else, e.g. atrial fibrillation or axis deviation without a diagnostic abnormality,\n                  because PTB-XL has no matching class for such records (they are counted, not used)"
+}

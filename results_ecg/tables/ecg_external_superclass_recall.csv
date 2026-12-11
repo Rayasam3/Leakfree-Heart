@@ -1,0 +1,11 @@
+cohort,superclass,n,recall_at_0.5
+Chapman-Shaoxing (China),MI,258,0.938
+Chapman-Shaoxing (China),STTC,2959,0.8929
+Chapman-Shaoxing (China),CD,1226,0.9307
+Chapman-Shaoxing (China),HYP,21,0.9048
+Chapman-Shaoxing (China),NORM (specificity),1362,0.9046
+Georgia (USA),MI,470,0.9553
+Georgia (USA),STTC,4986,0.873
+Georgia (USA),CD,2228,0.9403
+Georgia (USA),HYP,2126,0.769
+Georgia (USA),NORM (specificity),1733,0.7813

@@ -18,3 +18,7 @@ data/raw/ptbxl_demo/
 /*.docx
 /*.pdf
 ~$*
+
+# presentations and local clean-up folder (kept local)
+/*.pptx
+_to_delete/

@@ -1,0 +1,4 @@
+cohort,n,prevalence,age_median,female,n_MI,n_STTC,n_CD,n_HYP,age_or_sex_imputed
+PTB-XL test (internal),2050,0.5566,63.0,0.4863,415,506,496,222,
+Chapman-Shaoxing (China),5152,0.7356,66.0,0.4724,258,2959,1226,21,0.0
+Georgia (USA),8644,0.7995,62.0,0.4659,470,4986,2228,2126,67.0

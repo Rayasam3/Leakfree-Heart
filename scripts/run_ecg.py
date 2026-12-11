@@ -4,6 +4,8 @@
     python scripts/run_ecg.py                             # all stages
     python scripts/run_ecg.py --only audit                # quick data audit only (no training)
     python scripts/run_ecg.py --only train evaluate
+    python scripts/download_external.py                   # once: external test cohort (Chapman-Shaoxing)
+    python scripts/run_ecg.py --only external             # external validation of the trained models (no retraining)
     python scripts/run_ecg.py --demo                      # smoke test on a tiny SYNTHETIC dataset (not real results)
     python scripts/run_ecg.py --quick                     # small real-data run (3,000 ECGs, 3 epochs)
 

@@ -5,6 +5,7 @@
     download-guidelines  fetch guideline pages and build the knowledge-base index
     build-kb             rebuild the knowledge-base index
     download-ptbxl       download the PTB-XL ECG data (resumable)
+    download-external    download the external ECG test cohorts (Challenge 2021: Chapman-Shaoxing, Georgia)
     run-experiments      heart-disease study (leakage audit, benchmark, trust, explanations ...)
     run-ecg              ECG (multimodal) study on PTB-XL
     train-final          train the model behind the clinical-data tab
@@ -31,6 +32,7 @@ SCRIPTS = {
     "download-guidelines": "download_guidelines.py",
     "build-kb": "build_kb.py",
     "download-ptbxl": "download_ptbxl.py",
+    "download-external": "download_external.py",
     "run-experiments": "run_experiments.py",
     "run-ecg": "run_ecg.py",
     "train-final": "train_final.py",

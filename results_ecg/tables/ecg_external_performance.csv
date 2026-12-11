@@ -1,0 +1,10 @@
+cohort,condition,name,n,prevalence,auc,auc_ci,accuracy,acc_ci,sensitivity,sens_ci,specificity,spec_ci,brier,ece,ece_raw,calibration_intercept,calibration_slope
+PTB-XL test (internal),ecg_cnn,ECG ResNet (signal only),2050,0.5566,0.9508,"(0.942, 0.959)",0.8776,"(0.863, 0.891)",0.8195,"(0.798, 0.841)",0.9505,"(0.936, 0.964)",0.0888,0.0111,0.0355,0.485,1.104
+PTB-XL test (internal),fusion_e2e,Fusion: ECG ResNet + age/sex (end to end),2050,0.5566,0.9518,"(0.943, 0.96)",0.8785,"(0.865, 0.892)",0.8273,"(0.809, 0.849)",0.9428,"(0.927, 0.959)",0.0871,0.0168,0.0319,0.505,1.089
+PTB-XL test (internal),fusion_stack,Fusion: ECG ResNet logit + age/sex (stacked),2050,0.5566,0.9517,"(0.943, 0.96)",0.8815,"(0.868, 0.895)",0.8598,"(0.841, 0.88)",0.9087,"(0.891, 0.926)",0.0849,0.0101,0.0103,0.196,1.05
+Chapman-Shaoxing (China),ecg_cnn,ECG ResNet (signal only),5152,0.7356,0.9604,"(0.956, 0.965)",0.8954,"(0.887, 0.903)",0.8921,"(0.882, 0.9)",0.9046,"(0.888, 0.921)",0.0767,0.0139,0.0381,0.822,0.992
+Chapman-Shaoxing (China),fusion_e2e,Fusion: ECG ResNet + age/sex (end to end),5152,0.7356,0.9637,"(0.959, 0.968)",0.8977,"(0.889, 0.905)",0.8923,"(0.881, 0.901)",0.9126,"(0.898, 0.927)",0.0752,0.012,0.0314,0.912,1.036
+Chapman-Shaoxing (China),fusion_stack,Fusion: ECG ResNet logit + age/sex (stacked),5152,0.7356,0.9595,"(0.955, 0.964)",0.8973,"(0.889, 0.905)",0.9032,"(0.893, 0.911)",0.8811,"(0.863, 0.899)",0.0737,0.0135,0.0109,0.556,0.939
+Georgia (USA),ecg_cnn,ECG ResNet (signal only),8644,0.7995,0.8949,"(0.888, 0.903)",0.8279,"(0.821, 0.835)",0.8395,"(0.831, 0.847)",0.7813,"(0.765, 0.8)",0.1232,0.0666,0.0912,1.227,0.613
+Georgia (USA),fusion_e2e,Fusion: ECG ResNet + age/sex (end to end),8644,0.7995,0.8957,"(0.888, 0.903)",0.8335,"(0.827, 0.841)",0.8475,"(0.839, 0.855)",0.7778,"(0.761, 0.798)",0.1211,0.059,0.0827,1.181,0.635
+Georgia (USA),fusion_stack,Fusion: ECG ResNet logit + age/sex (stacked),8644,0.7995,0.8947,"(0.887, 0.902)",0.839,"(0.832, 0.846)",0.8608,"(0.854, 0.868)",0.7519,"(0.736, 0.773)",0.1165,0.0599,0.057,0.961,0.593

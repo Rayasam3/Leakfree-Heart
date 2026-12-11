@@ -1,8 +1,9 @@
 """ECG study: leakage audit, six conditions (clinical / ECG / fusion), calibration, conformal deferral, subgroups.
 
-Stages: audit  train  evaluate  leakage_train  explain
+Stages: audit  train  evaluate  leakage_train  explain  external
 Everything is evaluated on PTB-XL fold 10 (patient-wise); fold 8 stops training; fold 9 is split by patient into
 cal_a (temperature scaling, stacking) and cal_b (conformal calibration). No stage ever selects anything on the test fold.
+Stage `external` applies the frozen models and calibration to independent cohorts (see external_stage.py).
 """
 from __future__ import annotations
 
@@ -532,5 +533,11 @@ def run_explain(ctx: ECGCtx) -> None:
     fig.tight_layout(); fig.savefig(ctx.figures / "ecg_lead_importance.png", dpi=250); plt.close(fig)
 
 
+def run_external(ctx: ECGCtx) -> None:
+    """External validation on independent cohorts (PhysioNet Challenge 2021 subsets), no retraining."""
+    from .external_stage import run_external as _run
+    _run(ctx)
+
+
 STAGES = {"audit": run_audit, "train": run_train, "evaluate": run_evaluate, "leakage_train": run_leakage_train,
-          "explain": run_explain}
+          "explain": run_explain, "external": run_external}
