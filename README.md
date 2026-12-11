@@ -14,6 +14,7 @@ LeakFree-Heart is a research framework and web app. It applies the same five ste
 |---|---|---|
 | Clinical records | UCI Heart Disease (Cleveland, Hungary, Switzerland, VA) | 13 clinical variables per patient |
 | 12-lead ECG | PTB-XL 1.0.3 (PhysioNet) | 10 s raw ECG signal, plus age and sex |
+| External ECG test sets | PhysioNet/CinC Challenge 2021: Chapman-Shaoxing (China), Georgia (USA) | used only for testing, never for training |
 
 > **Research prototype.** Not a medical device. Do not use it for clinical decisions.
 
@@ -33,6 +34,18 @@ LeakFree-Heart is a research framework and web app. It applies the same five ste
 - At the 95% confidence setting the ECG model answers **79.5%** of ECGs with **94.2%** accuracy and refers the rest to a clinician.
 - Adding age and sex to the ECG model gives no significant gain (AUC +0.001, p = 0.40).
 - Flat-lining the 3 leads the explanation ranks highest removes about twice as much model evidence as flat-lining 3 random leads (1.09 vs 0.52).
+
+**External validation of the ECG model.** The trained model, its calibration and its 95% rule were frozen on PTB-XL and tested, unchanged, at two other hospitals.
+
+| Test set | ECGs | AUC (95% CI) | Calibration slope | 95% rule: coverage (normal ECGs) | ECGs answered |
+|---|---|---|---|---|---|
+| PTB-XL test (Germany) | 2,050 | 0.951 (0.941–0.959) | 1.10 | 95.4% (96.2%) | 79.5% |
+| Chapman-Shaoxing (China) | 5,152 | 0.960 (0.956–0.965) | 0.99 | 95.2% (91.7%) | 87.5% |
+| Georgia (USA) | 8,644 | 0.895 (0.888–0.903) | 0.61 | 91.2% (80.6%) | 85.5% |
+| Georgia, rule retuned on half of the local data | 4,322 | – | – | 95.0% (95.2%) | 62.8% |
+
+- Accuracy and explanations carried over to the new hospitals; calibration and the 95% promise held in China but not in the USA.
+- Retuning the temperature and thresholds on local data restored the 95% promise, at the cost of more ECGs sent to a doctor.
 
 **Clinical-data study.** Cleveland cohort, duplicates removed, repeated 10-fold cross-validation.
 
@@ -75,20 +88,22 @@ Without an NVIDIA GPU, install PyTorch from `https://download.pytorch.org/whl/cp
 python -m leakfree_heart download-uci
 python -m leakfree_heart download-ptbxl
 python -m leakfree_heart download-guidelines
+python -m leakfree_heart download-external --subset chapman_shaoxing georgia
 ```
 
-PTB-XL is about 0.7 GB. If a download stops, run the command again; it resumes.
+PTB-XL is about 0.7 GB and the two external test sets about 2.5 GB. If a download stops, run the command again; it resumes.
 
 ### 4. Run the studies
 
 ```
 python -m leakfree_heart run-ecg --quick           # 2-minute pipeline check
 python -m leakfree_heart run-ecg                   # full ECG study (about 2 hours on a GTX 1650)
+python -m leakfree_heart run-ecg --only external   # external validation of the trained ECG model (about 12 minutes)
 python -m leakfree_heart run-experiments           # full clinical study (1–2 hours)
 python -m leakfree_heart train-final               # model used by the clinical tab of the app
 ```
 
-Run a single stage with `--only`, for example `python -m leakfree_heart run-ecg --only explain`. ECG stages: `audit`, `train`, `evaluate`, `leakage_train`, `explain`.
+Run a single stage with `--only`, for example `python -m leakfree_heart run-ecg --only explain`. ECG stages: `audit`, `train`, `evaluate`, `leakage_train`, `explain`, `external`.
 
 ### 5. Start the web app
 
@@ -113,6 +128,7 @@ Open http://127.0.0.1:8000. The API documentation is at `/docs`.
 |---|---|
 | `doctor` | Check Python, packages, GPU, data and models |
 | `download-uci`, `download-ptbxl`, `download-guidelines` | Download the datasets and guideline sources |
+| `download-external` | Download the external ECG test sets (`--subset chapman_shaoxing georgia`, `--limit`) |
 | `build-kb` | Rebuild the knowledge-base index |
 | `run-experiments` | Clinical study |
 | `run-ecg` | ECG study (`--quick`, `--demo`, `--only`, `--skip`, `--device`) |
@@ -147,7 +163,8 @@ tests/                unit tests
 ## Limitations
 
 - The ECG model classifies normal vs abnormal; it does not name the specific abnormality.
-- PTB-XL comes from a single source; external validation on other ECG data is still needed.
+- External validation covers two hospitals; at the US site the probabilities and the 95% rule need local retuning.
+- The external labels follow a rule that maps SNOMED-CT codes to the PTB-XL classes; ECGs with rhythm findings only are left out.
 - ECG explanations (integrated gradients) have not been reviewed by cardiologists.
 - The knowledge-base passages are summaries of guidelines and still need checking against the originals (`python -m leakfree_heart kb-sheet`).
 
@@ -169,4 +186,5 @@ tests/                unit tests
 ## Data and licences
 
 - **PTB-XL 1.0.3**: Wagner et al., *Scientific Data* 7:154 (2020). Available on PhysioNet under CC BY 4.0.
+- **PhysioNet/CinC Challenge 2021, v1.0.3** (Chapman-Shaoxing and Georgia subsets): Reyna et al., *Computing in Cardiology* 48 (2021); Perez Alday et al., *Physiological Measurement* 41:124003 (2020). Available on PhysioNet under CC BY 4.0.
 - **UCI Heart Disease**: Detrano et al., *American Journal of Cardiology* 64:304–310 (1989). UCI Machine Learning Repository.
